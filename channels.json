@@ -496,5 +496,117 @@
     "type": "country",
     "url": "https://app.slack.com/client/E09V59WQY1E/C045HML0Q86",
     "id": "C045HML0Q86"
+  },
+    {
+    "channel": "bihar",
+    "match": "bihar",
+    "type": "indian-state",
+    "url": "https://app.slack.com/client/E09V59WQY1E/C08R9HBBTM5",
+    "id": "C08R9HBBTM5"
+  },
+  {
+    "channel": "delhi",
+    "match": "delhi",
+    "type": "indian-ut",
+    "url": "https://app.slack.com/client/E09V59WQY1E/C05DJMCU2SF",
+    "id": "C05DJMCU2SF"
+  },
+  {
+    "channel": "gujarat",
+    "match": "gujarat",
+    "type": "indian-state",
+    "url": "https://app.slack.com/client/E09V59WQY1E/C0C6PTJMJ78",
+    "id": "C0C6PTJMJ78"
+  },
+  {
+    "channel": "haryana",
+    "match": "haryana",
+    "type": "indian-state",
+    "url": "https://app.slack.com/client/E09V59WQY1E/C0C6VH704CC",
+    "id": "C0C6VH704CC"
+  },
+  {
+    "channel": "karnataka",
+    "match": "karnataka",
+    "type": "indian-state",
+    "url": "https://app.slack.com/client/E09V59WQY1E/C0C6PTB6SA2",
+    "id": "C0C6PTB6SA2"
+  },
+  {
+    "channel": "keralaa",
+    "match": "keralaa",
+    "type": "indian-state",
+    "url": "https://app.slack.com/client/E09V59WQY1E/C0221SUQQ06",
+    "id": "C0221SUQQ06"
+  },
+  {
+    "channel": "madhya-pradesh",
+    "match": "madhya-pradesh",
+    "type": "indian-state",
+    "url": "https://app.slack.com/client/E09V59WQY1E/C0C6AFDFP63",
+    "id": "C0C6AFDFP63"
+  },
+  {
+    "channel": "maharashtra",
+    "match": "maharashtra",
+    "type": "indian-state",
+    "url": "https://app.slack.com/client/E09V59WQY1E/C0C6AF9M3QX",
+    "id": "C0C6AF9M3QX"
+  },
+  {
+    "channel": "odisha",
+    "match": "odisha",
+    "type": "indian-state",
+    "url": "https://app.slack.com/client/E09V59WQY1E/C0BE5LA1PRU",
+    "id": "C0BE5LA1PRU"
+  },
+  {
+    "channel": "punjab",
+    "match": "punjab",
+    "type": "indian-state",
+    "url": "https://app.slack.com/client/E09V59WQY1E/C09UJCNGLNR",
+    "id": "C09UJCNGLNR"
+  },
+  {
+    "channel": "tamilnadu",
+    "match": "tamilnadu",
+    "type": "indian-state",
+    "url": "https://app.slack.com/client/E09V59WQY1E/C0AU3ELADMK",
+    "id": "C0AU3ELADMK"
+  },
+  {
+    "channel": "uttar-pradesh",
+    "match": "uttar-pradesh",
+    "type": "indian-state",
+    "url": "https://app.slack.com/client/E09V59WQY1E/C0C1DQU9WFJ",
+    "id": "C0C1DQU9WFJ"
+  },
+  {
+    "channel": "west-bengal",
+    "match": "west-bengal",
+    "type": "indian-state",
+    "url": "https://app.slack.com/client/E09V59WQY1E/C0BDN7DTJEA",
+    "id": "C0BDN7DTJEA"
+  },
+    {
+    "channel": "kansas",
+    "match": "kansas",
+    "type": "us-state",
+    "url": "https://app.slack.com/client/E09V59WQY1E/C0C21BM99PY",
+    "id": "C0C21BM99PY"
+  },
+  {
+    "channel": "michigan",
+    "match": "michigan",
+    "type": "us-state",
+    "url": "https://app.slack.com/client/E09V59WQY1E/C0CEDD2JAGH",
+    "id": "C0CEDD2JAGH"
+  },
+  {
+    "channel": "washington",
+    "match": "washington",
+    "type": "us-state",
+    "url": "https://app.slack.com/client/E09V59WQY1E/C0C1UCTLJ5Q",
+    "id": "C0C1UCTLJ5Q"
   }
 ]
