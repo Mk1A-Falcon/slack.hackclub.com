@@ -608,5 +608,47 @@
     "type": "us-state",
     "url": "https://app.slack.com/client/E09V59WQY1E/C0C1UCTLJ5Q",
     "id": "C0C1UCTLJ5Q"
+  },
+  {
+  "channel": "adelaide",
+  "match": "adelaide",
+  "type": "australian-city",
+  "url": "https://app.slack.com/client/E09V59WQY1E/C0AHVKY9SH4",
+  "id": "C0AHVKY9SH4"
+  },
+  {
+    "channel": "brisbane",
+    "match": "brisbane",
+    "type": "australian-city",
+    "url": "https://app.slack.com/client/E09V59WQY1E/C0AJ8HXASMP",
+    "id": "C0AJ8HXASMP"
+  },
+  {
+    "channel": "canberra",
+    "match": "canberra",
+    "type": "australian-city",
+    "url": "https://app.slack.com/client/E09V59WQY1E/C0A844D4S1G",
+    "id": "C0A844D4S1G"
+  },
+  {
+    "channel": "melbourners",
+    "match": "melbourne",
+    "type": "australian-city",
+    "url": "https://app.slack.com/client/E09V59WQY1E/C07Q530QMU0",
+    "id": "C07Q530QMU0"
+  },
+  {
+    "channel": "perth",
+    "match": "perth",
+    "type": "australian-city",
+    "url": "https://app.slack.com/client/E09V59WQY1E/C0BQ1USCAK1",
+    "id": "C0BQ1USCAK1"
+  },
+  {
+    "channel": "sydney",
+    "match": "sydney",
+    "type": "australian-city",
+    "url": "https://app.slack.com/client/E09V59WQY1E/C0AJRSJNYGY",
+    "id": "C0AJRSJNYGY"
   }
 ]
