@@ -11,7 +11,7 @@ import Nav from '../components/nav'
 const getTypeLabel = (type) => {
   if (type === 'us-state') return 'US State'
   if (type === 'island') return 'Island'
-  if (type === 'city') return 'City'
+  if (type === 'australian-city') return 'City'
   if (type === 'indian-state') return 'Indian State'
   return 'Country'
 }
@@ -74,7 +74,6 @@ const ChannelCard = ({ channel }) => (
 const FilterButton = ({ active, onClick, children }) => (
   <Box
     as="button"
-    aria-pressed={active}
     onClick={onClick}
     sx={{
       px: 4,
@@ -108,18 +107,30 @@ const ChannelsPage = () => {
       const matchesSearch =
         c.channel.toLowerCase().includes(search.toLowerCase()) ||
         c.match.toLowerCase().includes(search.toLowerCase())
-      const matchesFilter = filter === 'all' || c.type === filter
+      const matchesFilter =
+        filter === 'all' ||
+        (filter === 'country' && c.type === 'country') ||
+        (filter === 'us-state' && c.type === 'us-state') ||
+        (filter === 'indian-state' && c.type === 'indian-state') ||
+        (filter === 'island' && c.type === 'island')
       return matchesSearch && matchesFilter
     })
   }, [search, filter])
+
+  const cities = filtered.filter((channel) => channel.type === 'australian-city')
+  const groups = cities.length
+    ? [
+        { title: '', items: filtered.filter((channel) => channel.type !== 'australian-city') },
+        { title: 'Cities', items: cities }
+      ].filter(({ items }) => items.length > 0)
+    : [{ title: '', items: filtered }]
 
   const counts = useMemo(() => ({
     all: channels.length,
     country: channels.filter((c) => c.type === 'country').length,
     'us-state': channels.filter((c) => c.type === 'us-state').length,
     'indian-state': channels.filter((c) => c.type === 'indian-state').length,
-    island: channels.filter((c) => c.type === 'island').length,
-    city: channels.filter((c) => c.type === 'city').length
+    island: channels.filter((c) => c.type === 'island').length
 
   }), [])
 
@@ -136,7 +147,7 @@ const ChannelsPage = () => {
       <Meta
         as={Head}
         name="Regional Channels – Hack Club Slack"
-        description="Browse all regional Hack Club Slack channels by region, including cities. Find and join your local community!"
+        description="Browse all regional Hack Club Slack channels by country and US state. Find and join your local community!"
       />
       <ForceTheme theme="light" />
       <Nav />
@@ -180,7 +191,7 @@ const ChannelsPage = () => {
             opacity: 0.75
           }}
         >
-          {channels.length} regional channels
+          {channels.length} channels across {counts.country} countries &amp; {counts['us-state']} US states
         </Text>
       </Box>
 
@@ -239,9 +250,6 @@ const ChannelsPage = () => {
             <FilterButton active={filter === 'indian-state'} onClick={() => setFilter('indian-state')}>
               Indian States({counts['indian-state']})
             </FilterButton>
-            <FilterButton active={filter === 'city'} onClick={() => setFilter('city')}>
-              Cities ({counts.city})
-            </FilterButton>
 
           </Box>
         </Box>
@@ -255,22 +263,31 @@ const ChannelsPage = () => {
 
         {/* Grid */}
         {filtered.length > 0 ? (
-          <Box
-            sx={{
-              display: 'grid',
-              gridTemplateColumns: [
-                'repeat(2, 1fr)',
-                'repeat(3, 1fr)',
-                'repeat(4, 1fr)',
-                'repeat(5, 1fr)'
-              ],
-              gap: ['0.75rem', '1rem']
-            }}
-          >
-            {filtered.map((channel) => (
-              <ChannelCard key={channel.id} channel={channel} />
-            ))}
-          </Box>
+          groups.map(({ title, items }) => (
+            <Box key={title || 'regional'} as={title ? 'section' : 'div'}>
+              {title && (
+                <Heading as="h2" sx={{ mt: 4, mb: 3 }}>
+                  {title}
+                </Heading>
+              )}
+              <Box
+                sx={{
+                  display: 'grid',
+                  gridTemplateColumns: [
+                    'repeat(2, 1fr)',
+                    'repeat(3, 1fr)',
+                    'repeat(4, 1fr)',
+                    'repeat(5, 1fr)'
+                  ],
+                  gap: ['0.75rem', '1rem']
+                }}
+              >
+                {items.map((channel) => (
+                  <ChannelCard key={channel.id} channel={channel} />
+                ))}
+              </Box>
+            </Box>
+          ))
         ) : (
           <Box
             sx={{
