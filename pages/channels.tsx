@@ -11,6 +11,7 @@ import Nav from '../components/nav'
 const getTypeLabel = (type) => {
   if (type === 'us-state') return 'US State'
   if (type === 'island') return 'Island'
+  if (type === 'city') return 'City'
   if (type === 'indian-state') return 'Indian State'
   return 'Country'
 }
@@ -73,6 +74,7 @@ const ChannelCard = ({ channel }) => (
 const FilterButton = ({ active, onClick, children }) => (
   <Box
     as="button"
+    aria-pressed={active}
     onClick={onClick}
     sx={{
       px: 4,
@@ -106,12 +108,7 @@ const ChannelsPage = () => {
       const matchesSearch =
         c.channel.toLowerCase().includes(search.toLowerCase()) ||
         c.match.toLowerCase().includes(search.toLowerCase())
-      const matchesFilter =
-        filter === 'all' ||
-        (filter === 'country' && c.type === 'country') ||
-        (filter === 'us-state' && c.type === 'us-state') ||
-        (filter === 'indian-state' && c.type === 'indian-state') ||
-        (filter === 'island' && c.type === 'island')
+      const matchesFilter = filter === 'all' || c.type === filter
       return matchesSearch && matchesFilter
     })
   }, [search, filter])
@@ -121,7 +118,8 @@ const ChannelsPage = () => {
     country: channels.filter((c) => c.type === 'country').length,
     'us-state': channels.filter((c) => c.type === 'us-state').length,
     'indian-state': channels.filter((c) => c.type === 'indian-state').length,
-    island: channels.filter((c) => c.type === 'island').length
+    island: channels.filter((c) => c.type === 'island').length,
+    city: channels.filter((c) => c.type === 'city').length
 
   }), [])
 
@@ -138,7 +136,7 @@ const ChannelsPage = () => {
       <Meta
         as={Head}
         name="Regional Channels – Hack Club Slack"
-        description="Browse all regional Hack Club Slack channels by country and US state. Find and join your local community!"
+        description="Browse all regional Hack Club Slack channels by region, including cities. Find and join your local community!"
       />
       <ForceTheme theme="light" />
       <Nav />
@@ -182,7 +180,7 @@ const ChannelsPage = () => {
             opacity: 0.75
           }}
         >
-          {channels.length} channels across {counts.country} countries &amp; {counts['us-state']} US states
+          {channels.length} regional channels
         </Text>
       </Box>
 
@@ -240,6 +238,9 @@ const ChannelsPage = () => {
             </FilterButton>
             <FilterButton active={filter === 'indian-state'} onClick={() => setFilter('indian-state')}>
               Indian States({counts['indian-state']})
+            </FilterButton>
+            <FilterButton active={filter === 'city'} onClick={() => setFilter('city')}>
+              Cities ({counts.city})
             </FilterButton>
 
           </Box>
